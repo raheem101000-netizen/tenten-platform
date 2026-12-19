@@ -873,6 +873,7 @@ body{
 .pz-media img{object-fit:cover;}
 .pz-media svg.footy-art{width:100%;height:100%;display:block;}
 /* HEDDY clip on its prize card: fills the 320x190 box (slight crop, no bars) */
+.pz-media video{width:100%;height:100%;object-fit:contain;display:block;}
 .pz-media video.heddy-clip{width:100%;height:100%;object-fit:cover;display:block;}
 .pz-media img.contain{object-fit:contain;background:#1c1c1c;}
 .pz-live{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.78);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;}
@@ -1079,15 +1080,8 @@ body{
 .showwin .slide .slide-media video,.showwin .slide .slide-media canvas,.showwin .slide .slide-media img{width:100%;height:100%;object-fit:contain;display:block;}
 /* HEDDY gameplay clip (assets/footy-bots-match.mp4, 1600x1080): fills the 16:10 hero box edge to edge like Kurver's canvas */
 .showwin .slide .slide-media video.heddy-clip{object-fit:cover;}
-/* PONG HIDDEN FROM THE HOMEPAGE: every Pong block on this page carries class
-   "pong-home" (hero slide + its dot, prize card, solo prize card, games-grid
-   card). Delete this one rule to bring Pong back everywhere — the slideshow and
-   the games heading count adjust by themselves. */
-.pong-home{display:none !important;}
-/* NOT YET ON THE HOMEPAGE: the SOLO prize row (header + cards) and the
-   "COMING SOON · MORE PRIZES" card in the multiplayer row carry class
-   "later-home". Delete this one rule to show them again (e.g. when there are
-   solo games). */
+/* NOT YET ON THE HOMEPAGE: the "COMING SOON · MORE PRIZES" card in the
+   multiplayer row carries class "later-home". Delete this one rule to show it. */
 .later-home{display:none !important;}
 .showwin .gtag{position:absolute;bottom:10px;left:10px;font-family:'Press Start 2P',monospace;font-size:8px;letter-spacing:1px;padding:6px 10px;border:2px solid;z-index:3;}
 .showwin .gprize{position:absolute;bottom:10px;right:10px;font-family:'Press Start 2P',monospace;font-size:8px;padding:6px 10px;background:rgba(0,0,0,.82);color:var(--gold);border:2px solid var(--gold2);z-index:3;}
@@ -1344,38 +1338,32 @@ async function goToPong(e) {
     <div class="showwin">
       <div class="bar"><span>★ LIVE GAMEPLAY</span><div class="dots"><div class="d" style="background:#ff4757"></div><div class="d" style="background:#ffe600"></div><div class="d" style="background:#22ff6e"></div></div></div>
       <div class="screen">
-        <!-- TENTEN: Puz Royale hero slide removed for launch - restore by re-adding to the slideshow rotation -->
-        <!-- (Kept inside this <template>, which the page never renders and the rotation never counts. To restore:
-             move it back out of the <template>, make it the first slide again ("slide on", data-i="0"), renumber the
-             others, add a third .pd dot below, and re-enable the createGame('hero-puz-canvas', …) line in the script.) -->
-        <template id="hero-puz-slide-removed">
         <!-- SLIDE 1: PUZ ROYALE — same canvas battle-royale-bot preview used on the Puz Royale games-grid card (gc-canvas), same HUD, resized for this slide -->
         <div class="slide on" data-i="0">
           <div class="slide-media" id="slide-puz"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#111;"><div style="display:flex;justify-content:space-between;padding:3px 6px;background:rgba(0,0,0,0.95);font-family:'Press Start 2P',monospace;font-size:5px;position:absolute;top:0;left:0;right:0;z-index:2;"><span id="hero-puz-hp" style="color:#4CFF6C">HP:100</span><span id="hero-puz-ammo" style="color:#FFD700">30/30</span><span id="hero-puz-alive" style="color:rgba(255,255,255,0.6)">8▶</span><span id="hero-puz-zone" style="color:#FF6B6B">30s</span></div><canvas id="hero-puz-canvas" style="display:block;width:100%;height:100%;position:absolute;top:14px;left:0;"></canvas></div></div>
           <div class="gtag" style="color:#ff4fa0;border-color:#aa0066;background:rgba(255,79,160,.12);">PUZ ROYALE</div>
           <div class="gprize">WIN $18</div>
         </div>
-        </template>
         <!-- SLIDE 2: KURVER — new clip, canvas is driven by the JS block below -->
-        <div class="slide on" data-i="0">
+        <div class="slide" data-i="1">
           <canvas id="kurv" width="640" height="400" style="width:100%;height:100%;display:block;"></canvas>
           <div class="gtag" style="color:#22ff6e;border-color:#00a030;background:rgba(34,255,110,.12);">KURVER</div>
           <div class="gprize" hidden>$2 TO PLAY</div><!-- prize label hidden: remove "hidden" to show it again -->
         </div>
         <!-- SLIDE 3: PONG — same canvas AI-pong preview used on the Pong games-grid card (gc-pong-canvas), same HUD, resized for this slide -->
-        <div class="slide pong-home" data-i="1">
+        <div class="slide" data-i="2">
           <div class="slide-media" id="slide-pong"><div style="width:100%;height:100%;position:relative;"><div style="display:flex;justify-content:space-between;padding:3px 6px;background:rgba(0,0,0,0.95);font-family:'Press Start 2P',monospace;font-size:5px;position:absolute;top:0;left:0;right:0;z-index:2;"><span id="hero-pong-score" style="color:#3d9eff;">0 — 0</span></div><canvas id="hero-pong-canvas-slide" style="display:block;width:100%;height:100%;position:absolute;top:14px;left:0;"></canvas></div></div>
           <div class="gtag" style="color:#3d9eff;border-color:#0044bb;background:rgba(61,158,255,.12);">PONG</div>
           <div class="gprize">WIN $5</div>
         </div>
         <!-- SLIDE 4: HEDDY — gameplay clip (assets/footy-bots-match.mp4) -->
-        <div class="slide" data-i="2">
+        <div class="slide" data-i="3">
           <div class="slide-media"><video class="heddy-clip" autoplay loop muted playsinline><source src="/assets/footy-bots-match.mp4" type="video/mp4"></video></div>
           <div class="gtag" style="color:#f2c14e;border-color:#b8860b;background:rgba(242,193,78,.12);">HEDDY</div>
           <div class="gprize" hidden>WIN $5</div><!-- prize label hidden: remove "hidden" to show it again -->
         </div>
       </div>
-      <div class="progress"><div class="pd on"></div><div class="pd pong-home"></div><div class="pd"></div></div>
+      <div class="progress"><div class="pd on"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div></div>
     </div>
   </div>
 </div>
@@ -1397,18 +1385,6 @@ async function goToPong(e) {
 
 <div class="offers-wrap" id="offers-wrap-mp">
 
-<!-- OLD GAMES HIDDEN - RESTORE LATER
-  GAMAJUMP $500
-  <div class="offer-card" style="--oc:var(--purple);--os:var(--purple2);">
-    <div style="width:100%;height:200px;overflow:hidden;margin-bottom:12px;background:#000;border:2px solid rgba(191,95,255,0.3);"><video autoplay loop muted playsinline style="width:100%;height:100%;object-fit:contain;background:#000;"><source src="https://res.cloudinary.com/dmume4bgg/video/upload/v1780510480/gamajump-gameplay_iztejf.mp4" type="video/mp4"></video></div>
-    <div class="offer-game-tag">GAMAJUMP</div>
-    <div class="offer-type">SOLO CHALLENGE</div>
-    <div class="offer-amount" style="background:linear-gradient(135deg,#ffe44d,#ffb020,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(2px 2px 0 var(--gold2));">$500</div>
-    <div class="offer-desc">Beat all 8 difficulty tiers in GamaJump without dying. The hardest challenge on the platform. Nobody has won it yet.</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;"><div style="background:rgba(255,176,32,.15);border:2px solid var(--amber);padding:8px 10px;text-align:center;"><div style="font-size:5px;color:var(--amber);letter-spacing:1px;margin-bottom:4px;text-align:center;">SERVICE FEE</div><div style="font-size:12px;color:var(--amber);text-shadow:1px 1px 0 var(--amber2);">$6.99</div></div><div style="background:rgba(255,228,77,.15);border:2px solid var(--gold);padding:8px 10px;text-align:center;"><div style="font-size:5px;color:var(--gold);letter-spacing:1px;margin-bottom:4px;">YOU WIN</div><div style="font-size:12px;color:var(--gold);text-shadow:1px 1px 0 var(--gold2);">$500</div></div></div>
-    <a href="https://gamajump.online/" class="btn btn-gold" style="width:100%;justify-content:center;font-size:7px;margin-top:14px;text-decoration:none;">▶ ENTER CHALLENGE</a>
-  </div>
-END OLD GAMES HIDDEN -->
 
 
 
@@ -1416,7 +1392,7 @@ END OLD GAMES HIDDEN -->
   <div class="pz-card"><div class="pz-media pz-tint"><img src="/assets/arena-hero.jpg" alt="Sketch of a gamer in a chair holding a controller"><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">1V1 ARENA</div><div class="pz-dev">ANY CONSOLE GAME</div><div class="pz-big">$5<i class="tier10"></i><span class="tier10">$10</span></div><div class="pz-desc">Pick any console game — play 1v1, winner takes the prize.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div><div class="pz-opt gold tier10"><span class="e">ENTRY $5.99</span><span class="w">WIN $10</span></div></div><a href="https://onev1rg.onrender.com/rooms.html" onclick="goToFifa(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY 1V1 ARENA</a></div></div>
 
   <!-- PONG $5/WIN -->
-  <div class="pz-card pong-home"><div class="pz-media"><canvas id="pong-solo-canvas"></canvas><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">PONG</div><div class="pz-dev">BEST ON PHONE · PC ok</div><div class="pz-big">$5<i class="tier10"></i><span class="tier10">$10</span></div><div class="pz-desc">Join a live 1v1 room. Unlimited plays.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div><div class="pz-opt gold tier10"><span class="e">ENTRY $5.99</span><span class="w">WIN $10</span></div></div><a href="https://pong-wju4.onrender.com/" onclick="goToPongMP(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY PONG</a></div></div>
+  <div class="pz-card"><div class="pz-media"><canvas id="pong-solo-canvas"></canvas><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">PONG</div><div class="pz-dev">BEST ON PHONE · PC ok</div><div class="pz-big">$5<i class="tier10"></i><span class="tier10">$10</span></div><div class="pz-desc">Join a live 1v1 room. Unlimited plays.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div><div class="pz-opt gold tier10"><span class="e">ENTRY $5.99</span><span class="w">WIN $10</span></div></div><a href="https://pong-wju4.onrender.com/" onclick="goToPongMP(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY PONG</a></div></div>
   <!-- FOOTY: online 1v1 head football (footy-0ipb.onrender.com). Prices shown like the other 1v1s — display only, the game is free for now. -->
   <div class="pz-card"><div class="pz-media"><video class="heddy-clip" autoplay loop muted playsinline><source src="/assets/footy-bots-match.mp4" type="video/mp4"></video><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">HEDDY</div><div class="pz-dev">1V1 HEAD FOOTBALL · PC only</div><div class="pz-big">$5<i class="tier10"></i><span class="tier10">$10</span></div><div class="pz-desc">Online 1v1 head football — outscore your opponent to win.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div><div class="pz-opt gold tier10"><span class="e">ENTRY $5.99</span><span class="w">WIN $10</span></div></div><a href="https://footy-0ipb.onrender.com/rooms.html" onclick="goToFootyMP(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY HEDDY</a></div></div>
 
@@ -1425,8 +1401,7 @@ END OLD GAMES HIDDEN -->
   <div class="pz-card"><div class="pz-media"><canvas id="kurv-offer"></canvas><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">KURVER</div><div class="pz-dev">BEST ON PC · phone ok</div><div class="scale-bar kv-scale"><div class="entry-banner"><span class="amt">$2</span><span class="lbl">TO&nbsp;PLAY</span></div><div class="st">MORE PLAYERS = <b>BIGGER PRIZE</b></div><div class="tiers"><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">3p <b>$4</b></div><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">4p <b>$6</b></div><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">5p <b>$8</b></div><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">6p <b>$10</b></div><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">8p <b>$14</b></div><div class="tier" style="border-color:rgba(242,193,78,0.35);background:rgba(242,193,78,0.08);">10p <b>$18</b></div></div></div><a href="https://kurver-e7ow.onrender.com/multiplayer#/" onclick="goToKurver(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY KURVER</a></div></div>
 
   <!-- PUZ ROYALE MULTIPLAYER -->
-  <!-- TENTEN: Puz Royale hidden for launch (sharper product) - remove display:none to bring back -->
-  <div class="offer-card" style="display:none;--oc:var(--pink);--os:#aa0066;">
+  <div class="offer-card" style="--oc:var(--pink);--os:#aa0066;">
     <div style="width:100%;height:200px;overflow:hidden;margin-bottom:12px;background:#000;border:2px solid rgba(255,79,160,0.3);"><div style="width:100%;height:100%;position:relative;"><div style="display:flex;justify-content:space-between;padding:3px 6px;background:rgba(0,0,0,0.95);font-family:'Press Start 2P',monospace;font-size:5px;position:absolute;top:0;left:0;right:0;z-index:2;"><span id="oc2-hp" style="color:#4CFF6C">HP:100</span><span id="oc2-ammo" style="color:#FFD700">30/30</span><span id="oc2-alive" style="color:rgba(255,255,255,0.6)">8▶</span><span id="oc2-zone" style="color:#FF6B6B">30s</span></div><canvas id="oc2-canvas" style="display:block;width:100%;height:100%;position:absolute;top:14px;left:0;"></canvas></div></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
       <div class="offer-game-tag" style="color:var(--pink);border-color:#aa0066;background:rgba(255,79,160,.08);margin-bottom:0;">PUZ ROYALE</div>
@@ -1453,16 +1428,19 @@ END OLD GAMES HIDDEN -->
 
 </div>
 
-<!-- SOLO ROW (hidden: .later-home — no solo games yet) -->
-<div class="pz-subrow solo later-home">
+<!-- SOLO ROW -->
+<div class="pz-subrow solo">
   <div class="pz-sub"><b>SOLO</b> · Play alone vs AI. Beat the challenge, win the prize.</div>
   <div class="pz-arrows"><button type="button" aria-label="Previous prizes" onclick='document.getElementById("offers-wrap-solo").scrollBy({left:-338,behavior:"smooth"})'><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M7 1L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" aria-label="More prizes" onclick='document.getElementById("offers-wrap-solo").scrollBy({left:338,behavior:"smooth"})'><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
 </div>
 
-<div class="offers-wrap later-home" id="offers-wrap-solo">
+<div class="offers-wrap" id="offers-wrap-solo">
 
   <!-- PONG SOLO -->
-  <div class="pz-card pong-home"><div class="pz-media"><canvas id="pong-solo-canvas-real"></canvas><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">PONG SOLO</div><div class="pz-dev">BEST ON PHONE · PC ok</div><div class="pz-big">$5</div><div class="pz-desc">Beat the AI to win $5. Unlimited plays.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div></div><a href="https://all-solo-ggames.vercel.app/pong/" onclick="goToPong(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY SOLO</a></div></div>
+  <div class="pz-card"><div class="pz-media"><canvas id="pong-solo-canvas-real"></canvas><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">PONG SOLO</div><div class="pz-dev">BEST ON PHONE · PC ok</div><div class="pz-big">$5</div><div class="pz-desc">Beat the AI to win $5. Unlimited plays.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $2.99</span><span class="w">WIN $5</span></div></div><a href="https://all-solo-ggames.vercel.app/pong/" onclick="goToPong(event)" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>PLAY SOLO</a></div></div>
+
+  <!-- GAMAJUMP $500 SOLO CHALLENGE (gamajump.online) -->
+  <div class="pz-card"><div class="pz-media"><video autoplay loop muted playsinline><source src="https://res.cloudinary.com/dmume4bgg/video/upload/v1780510480/gamajump-gameplay_iztejf.mp4" type="video/mp4"></video><div class="pz-live"><i></i>LIVE</div></div><div class="pz-body"><div class="pz-name">GAMAJUMP</div><div class="pz-dev">SOLO CHALLENGE</div><div class="pz-big">$500</div><div class="pz-desc">Beat all 8 difficulty tiers without dying. Nobody has won it yet.</div><div class="pz-opts"><div class="pz-opt"><span class="e">ENTRY $6.99</span><span class="w">WIN $500</span></div></div><a href="https://gamajump.online/" class="pz-btn"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z" fill="currentColor"/></svg>ENTER CHALLENGE</a></div></div>
 
   <!-- MORE PRIZES — COMING SOON PLACEHOLDER -->
   <div class="pz-card pz-soon"><em>COMING SOON</em><b>MORE PRIZES</b>New challenges, new payouts.<br>Play now while you wait.</div>
@@ -1489,10 +1467,8 @@ END OLD GAMES HIDDEN -->
 
       <div class="game-grid">
 
-<!-- OLD GAMES HIDDEN - RESTORE LATER
-        GAMAJUMP FEATURED
-        <div class="gc" style="--border-c:var(--purple);--shadow:var(--purple2);">
-          <a href="https://gamajump.online/" style="text-decoration:none;">
+        <!-- GAMAJUMP (gamajump.online) -->
+        <div class="gc" style="--border-c:var(--purple);--shadow:var(--purple2);" onclick="location.href='https://gamajump.online/'" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='https://gamajump.online/';}">
           <div class="gc-wrap">
             <div class="gc-art">
               <div class="gc-art-inner a-gama">
@@ -1513,9 +1489,7 @@ END OLD GAMES HIDDEN -->
               </div>
             </div>
           </div>
-          </a>
         </div>
-END OLD GAMES HIDDEN -->
 
         <!-- HEDDY (online 1v1 head football) — same card structure as Kurver's; the card opens the game like its PLAY HEDDY button -->
         <div class="gc" style="--border-c:var(--gold);--shadow:var(--gold2);" onclick="goToFootyMP(event)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToFootyMP(event);}">
@@ -1543,7 +1517,7 @@ END OLD GAMES HIDDEN -->
         </div>
 
         <!-- PONG -->
-        <div class="gc pong-home" style="--border-c:var(--blue);--shadow:var(--blue2);" onclick="openGameModal('pong')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('pong');}">
+        <div class="gc" style="--border-c:var(--blue);--shadow:var(--blue2);" onclick="openGameModal('pong')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('pong');}">
           <div class="gc-wrap">
             <div class="gc-art">
               <div class="gc-art-inner a-pong">
@@ -1617,8 +1591,8 @@ END OLD GAMES HIDDEN -->
         </div>
 END OLD GAMES HIDDEN -->
 
-        <!-- TENTEN: Puz Royale hidden for launch (sharper product) - remove display:none to bring back -->
-        <div class="gc" style="display:none;--border-c:var(--red);--shadow:var(--red2);" onclick="openGameModal('puzroyale')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('puzroyale');}"><div class="gc-wrap"><div class="gc-art"><div class="gc-art-inner" style="background:radial-gradient(ellipse at 50% 40%,#1a0808 0%,#0a0404 60%,#000 100%);"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#111;"><div style="display:flex;justify-content:space-between;padding:3px 6px;background:rgba(0,0,0,0.95);font-family:'Press Start 2P',monospace;font-size:5px;position:absolute;top:0;left:0;right:0;z-index:2;"><span id="gc-hp" style="color:#4CFF6C">HP:100</span><span id="gc-ammo" style="color:#FFD700">30/30</span><span id="gc-alive" style="color:rgba(255,255,255,0.6)">8▶</span><span id="gc-zone" style="color:#FF6B6B">30s</span></div><canvas id="gc-canvas" style="display:block;width:100%;height:100%;position:absolute;top:14px;left:0;"></canvas></div></div><div class="gc-scanlines"></div><div class="gc-fade"></div><div class="gc-ov"><div class="gc-play-px">▶ PLAY</div></div><div class="gc-badge b-hot" style="background:var(--red);color:#fff;border-color:var(--red2);box-shadow:2px 2px 0 var(--red2);">NEW</div><div class="gc-prize-tag">$20/WIN</div></div><div class="gc-info"><div class="plat pc">🖥️ PC ONLY</div><div class="gc-name">Puz Royale</div><div class="gc-desc">Battle royale. You vs 7 bots or real players. Last one standing wins real cash.</div><div class="gc-row"><span class="gc-prize-txt">$20/Win</span><span class="gc-players">Now live</span></div></div></div></div>
+        <!-- PUZ ROYALE -->
+        <div class="gc" style="--border-c:var(--red);--shadow:var(--red2);" onclick="openGameModal('puzroyale')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGameModal('puzroyale');}"><div class="gc-wrap"><div class="gc-art"><div class="gc-art-inner" style="background:radial-gradient(ellipse at 50% 40%,#1a0808 0%,#0a0404 60%,#000 100%);"><div style="width:100%;height:100%;position:relative;overflow:hidden;background:#111;"><div style="display:flex;justify-content:space-between;padding:3px 6px;background:rgba(0,0,0,0.95);font-family:'Press Start 2P',monospace;font-size:5px;position:absolute;top:0;left:0;right:0;z-index:2;"><span id="gc-hp" style="color:#4CFF6C">HP:100</span><span id="gc-ammo" style="color:#FFD700">30/30</span><span id="gc-alive" style="color:rgba(255,255,255,0.6)">8▶</span><span id="gc-zone" style="color:#FF6B6B">30s</span></div><canvas id="gc-canvas" style="display:block;width:100%;height:100%;position:absolute;top:14px;left:0;"></canvas></div></div><div class="gc-scanlines"></div><div class="gc-fade"></div><div class="gc-ov"><div class="gc-play-px">▶ PLAY</div></div><div class="gc-badge b-hot" style="background:var(--red);color:#fff;border-color:var(--red2);box-shadow:2px 2px 0 var(--red2);">NEW</div><div class="gc-prize-tag">$20/WIN</div></div><div class="gc-info"><div class="plat pc">🖥️ PC ONLY</div><div class="gc-name">Puz Royale</div><div class="gc-desc">Battle royale. You vs 7 bots or real players. Last one standing wins real cash.</div><div class="gc-row"><span class="gc-prize-txt">$20/Win</span><span class="gc-players">Now live</span></div></div></div></div>
 
         <!-- MORE GAMES — COMING SOON PLACEHOLDER -->
         <div class="gc gc-locked" style="--border-c:rgba(255,255,255,0.15);--shadow:#000;">
@@ -1710,10 +1684,6 @@ END OLD GAMES HIDDEN -->
 // Shared template for the Pong Solo/Multiplayer cards, so they render from one
 // definition and can't drift apart — the only inputs are the mode label and the
 // destination (href/onclick); every other element, color, and size is identical.
-// PRIZE PARTS HIDDEN: the prize amount, prize line and entry/win boxes on both
-// Pong cards are kept in the markup but hidden. Set true to show them again.
-// (Display only — prizes, entry fees and payouts are unchanged.)
-const PONG_CARD_SHOW_PRIZE = false;
 function pongPrizeCard(mode, href, onclickAttr) {
   const solo = mode === 'SOLO';
   const barColor = solo ? 'var(--amber)' : 'var(--teal)';
@@ -1730,7 +1700,7 @@ function pongPrizeCard(mode, href, onclickAttr) {
         <div style="background:${barColor};color:#000;font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:1.5px;text-align:center;padding:10px 0;margin:-18px -18px 16px;">★ ${mode}</div>
         <div class="offer-game-tag" style="color:var(--blue);border-color:var(--blue2);background:rgba(61,158,255,.08);">PONG</div>
         <div class="offer-type">${mode}</div>
-        <div class="pong-prize-parts"${PONG_CARD_SHOW_PRIZE ? '' : ' hidden'}>
+        <div class="pong-prize-parts">
         ${amountHtml}
         <div class="offer-desc">${descHtml}</div>
         ${feesHtml}
@@ -1984,8 +1954,7 @@ createPongPreview('gc-pong-canvas', 200, 253, '#3d9eff', '#bf5fff');
 
 // Hero slideshow previews — same functions/HUD as the games-grid Puz Royale
 // and Pong cards, just instantiated into new canvases sized for the hero slide.
-// TENTEN: Puz Royale hero slide removed for launch — re-enable this line when restoring it.
-// createGame('hero-puz-canvas', {hp:'hero-puz-hp', ammo:'hero-puz-ammo', alive:'hero-puz-alive', zone:'hero-puz-zone'}, 640, 400, 3);
+createGame('hero-puz-canvas', {hp:'hero-puz-hp', ammo:'hero-puz-ammo', alive:'hero-puz-alive', zone:'hero-puz-zone'}, 640, 400, 3);
 // Hero: a fast, sustained rally (presentation only — not the real game).
 createPongPreview('hero-pong-canvas-slide', 640, 400, '#3d9eff', '#bf5fff', { serveX: 5.75, serveY: 3.5, ballR: 7, padW: 9, padH: 72, trackL: 11, trackR: 11, idle: 3, maxSpeed: 10.5, speedUp: 1.04, predict: true });
 </script>
